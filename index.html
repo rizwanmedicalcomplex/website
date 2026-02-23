@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizwan Medical Complex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            /* Modern Medical Palette */
+            --primary: #0047AB;      /* Trustworthy Deep Blue */
+            --primary-dark: #002E70; 
+            --accent: #00D4FF;       /* Cyan for highlights */
+            --accent-hover: #00ace6;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-light: #f4f7f9;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 71, 171, 0.1);
+            --shadow-hover: 0 15px 40px rgba(0, 71, 171, 0.2);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, #0066FF 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.4);
+        }
+
+        /* --- Animations --- */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- Header --- */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: rgba(255,255,255,0.8);
+            padding: 12px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-info span { margin-right: 20px; }
+        .top-info i { color: var(--accent); margin-right: 8px; }
+        
+        .top-right-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            align-items: center;
+        }
+        .social-icons a { margin-left: 15px; font-size: 1rem; }
+        .social-icons a:hover { color: var(--accent); }
+
+        .main-nav {
+            background: var(--white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .main-nav.scrolled { padding: 15px 0; }
+
+        .main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; align-items: center; }
+        .nav-links li { margin-left: 35px; }
+        
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--primary); cursor: pointer; }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(to right, #f8fbff, #e6fffa);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content { flex: 1; max-width: 600px; }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: var(--primary-dark);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 35px;
+            padding-right: 50px;
+        }
+
+        .hero-image { flex: 1; position: relative; }
+        .hero-image img {
+            border-radius: 20px 0 20px 0;
+            box-shadow: 20px 20px 0 var(--primary);
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+        }
+
+        /* --- Features Floating Bar --- */
+        .features-section { margin-top: -60px; position: relative; z-index: 10; padding-bottom: 60px; }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-box {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            text-align: center;
+            border-bottom: 4px solid transparent;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--accent);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-box i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .feature-box h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--primary-dark); }
+        .feature-box p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* --- General Section Styling --- */
+        section { padding: 100px 0; }
+        .section-bg { background-color: var(--bg-light); }
+        
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Why Choose Us --- */
+        .why-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .why-col { flex: 1; }
+        .why-center-img { flex: 0 0 350px; text-align: center; }
+        .why-center-img img { border-radius: 500px; border: 8px solid var(--white); box-shadow: var(--shadow); }
+
+        .why-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 35px;
+        }
+        
+        .why-col.right .why-item { flex-direction: row-reverse; text-align: right; }
+
+        .why-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 71, 171, 0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            flex-shrink: 0;
+            transition: 0.3s;
+        }
+
+        .why-item:hover .why-icon { background: var(--primary); color: var(--white); }
+        
+        .why-text { padding: 0 20px; }
+        .why-col.right .why-text { padding: 0 20px 0 0; }
+        
+        .why-text h4 { font-size: 1.2rem; color: var(--primary-dark); margin-bottom: 5px; }
+        .why-text p { font-size: 0.9rem; color: var(--text-light); }
+
+        /* --- Statistics --- */
+        .stats-section {
+            background: var(--gradient);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item i { font-size: 3rem; margin-bottom: 15px; opacity: 0.8; }
+        .stat-item .count { font-size: 3rem; font-weight: 700; display: block; line-height: 1; }
+        .stat-item p { margin-top: 10px; font-weight: 500; opacity: 0.9; }
+
+        /* --- Services --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+            border-color: transparent;
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-light);
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+            transition: 0.3s;
+        }
+
+        .service-card:hover .service-icon { background: var(--primary); color: var(--white); }
+        .service-card h4 { font-size: 1.3rem; margin-bottom: 10px; color: var(--primary-dark); }
+        .service-card p { color: var(--text-light); font-size: 0.9rem; }
+
+        /* --- Gallery --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-img {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .gallery-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 71, 171, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .overlay i { color: var(--white); font-size: 2rem; transform: scale(0); transition: 0.3s; }
+        
+        .gallery-img:hover .overlay { opacity: 1; }
+        .gallery-img:hover .overlay i { transform: scale(1); }
+        .gallery-img:hover img { transform: scale(1.1); }
+
+        /* --- Doctors --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .team-card:hover { transform: translateY(-10px); }
+
+        .team-img-wrapper {
+            height: 280px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .team-img-wrapper img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+        .team-info { padding: 25px; }
+        .team-info h4 { color: var(--primary-dark); font-size: 1.2rem; margin-bottom: 5px; }
+        .team-info span { color: var(--accent); font-weight: 500; font-size: 0.9rem; }
+        .team-social { margin-top: 15px; }
+        .team-social a {
+            display: inline-flex;
+            width: 35px; height: 35px;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+            font-size: 0.9rem;
+        }
+        .team-social a:hover { background: var(--primary); color: var(--white); }
+
+        /* --- Appointment Section --- */
+        .appointment-section {
+            background: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .appointment-section::before {
+            content: ''; position: absolute; top:0; left:0; width:100%; height:100%;
+            background: rgba(0, 46, 112, 0.85);
+        }
+
+        .appointment-container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .appointment-form {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .form-header { text-align: center; margin-bottom: 30px; }
+        .form-header h3 { color: var(--primary-dark); font-size: 2rem; margin-bottom: 10px; }
+        .form-header p { color: var(--text-light); }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.1);
+        }
+
+        .full-width { grid-column: 1 / -1; }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover { background: var(--primary-dark); }
+
+        /* --- Footer --- */
+        footer { background: #0a1016; color: #8a99a8; padding: 70px 0 30px; }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 { color: var(--white); margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-logo { font-size: 1.8rem; font-weight: 700; color: var(--white); display: block; margin-bottom: 20px; }
+        .footer-logo span { color: var(--accent); }
+        
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--accent); padding-left: 5px; }
+
+        .contact-list li { display: flex; align-items: flex-start; margin-bottom: 15px; }
+        .contact-list i { color: var(--accent); margin-right: 15px; margin-top: 5px; }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero .container { flex-direction: column; text-align: center; }
+            .hero-content { margin-bottom: 50px; padding-right: 0; }
+            .hero-image img { margin: 0 auto; }
+            
+            .why-wrapper { flex-direction: column; }
+            .why-col.right .why-item { flex-direction: row; text-align: left; }
+            .why-col.right .why-text { padding: 0 0 0 20px; }
+            .why-center-img { order: -1; margin-bottom: 30px; }
+            .why-center-img img { width: 250px; }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { display: none; }
+            
+            .menu-toggle { display: block; }
+            
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-20px);
+                transition: 0.3s;
+            }
+
+            .nav-links.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .nav-links li { margin: 0; width: 100%; border-bottom: 1px solid #eee; }
+            .nav-links li:last-child { border-bottom: none; }
+            .nav-links a { display: block; padding: 15px 0; }
+            .nav-links a::after { display: none; }
+
+            .form-grid { grid-template-columns: 1fr; }
+            
+            .section-header h2 { font-size: 2rem; }
+        }
+
+        /* --- Styles for New Features --- */
+
+        /* Language Switcher in Top Bar */
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            color: rgba(255,255,255,0.7);
+        }
+        .lang-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            padding: 0 5px;
+            transition: color 0.3s;
+        }
+        .lang-btn.active, .lang-btn:hover {
+            color: var(--white);
+        }
+
+        /* Theme Switcher in Top Bar */
+        .theme-switcher {
+            font-size: 1rem;
+            cursor: pointer;
+            color: rgba(255,255,255,0.7);
+        }
+        .theme-switcher:hover {
+            color: var(--accent);
+        }
+
+        /* --- Dark Mode Palette --- */
+        body.dark-mode {
+            --primary: #00D4FF;      /* Lighter Cyan for dark bg */
+            --primary-dark: #00ace6; 
+            --accent: #0066FF;       /* A brighter blue for accents */
+            --text-dark: #ecf0f1;    /* Light Gray for main text */
+            --text-light: #bdc3c7;   /* Softer Gray for secondary text */
+            --bg-light: #1a202c;     /* Dark Blue-Gray for section bg */
+            --white: #2d3748;        /* Even darker for cards/nav */
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.3);
+            --gradient: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+        }
+
+        /* Dark Mode Specific Adjustments */
+        body.dark-mode .main-nav {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+        }
+        body.dark-mode .nav-links li {
+             border-color: rgba(255, 255, 255, 0.1);
+        }
+        body.dark-mode .hero {
+            background: linear-gradient(to right, #2d3748, #1a202c);
+        }
+        body.dark-mode .hero::before {
+             background: rgba(0, 212, 255, 0.03);
+        }
+        body.dark-mode .hero-image img, 
+        body.dark-mode .why-center-img img,
+        body.dark-mode .gallery-img img,
+        body.dark-mode .team-img-wrapper img {
+            filter: brightness(0.9); /* Slightly dim images in dark mode */
+        }
+        body.dark-mode footer {
+            background: #0a1016; /* Keep footer dark */
+        }
+        body.dark-mode .form-control {
+            background-color: #3b4a61;
+            border-color: #556683;
+            color: var(--text-dark);
+        }
+        body.dark-mode .form-control::placeholder {
+            color: #9ab;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-info">
+                <span data-key="top_bar_hours"><i class="far fa-clock"></i> 24 Hours Available</span>
+                <span><i class="fas fa-phone-alt"></i> +92 301 5576530 </span>
+            </div>
+            
+            <div class="top-right-controls">
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/profile.php?id=61576442564616" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/923015576530" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=  info@ info@rizwanmedicalcomplex.online " target="_blank"><i class="fas fa-envelope"></i></a>
+                </div>
+
+                <div class="language-switcher">
+                    <button id="lang-en" class="lang-btn active">EN</button> |
+                    <button id="lang-ur" class="lang-btn">UR</button>
+                </div>
+
+                <div class="theme-switcher" id="themeSwitcher">
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="container">
+            <a href="#" class="logo">Rizwan Medical Complex<span>.</span></a>
+            <div class="menu-toggle" id="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active" data-key="nav_home">Home</a></li>
+                <li><a href="#about" data-key="nav_about">About</a></li>
+                <li><a href="#services" data-key="nav_services">Services</a></li>
+                <li><a href="#doctors" data-key="nav_doctors">Doctors</a></li>
+                <li><a href="#gallery" data-key="nav_gallery">Gallery</a></li>
+                <li><a href="#contact" class="btn btn-primary" style="color: white; padding: 10px 25px; margin-left: 20px;" data-key="nav_contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+   <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <h5 data-key="hero_welcome">WELCOME TO RIZWAN MEDICAL COMPLEX</h5>
+                <h1><span data-key="hero_title_1">Your Health is Our</span> <br><span data-key="hero_title_2">Top Priority</span></h1>
+                <p data-key="hero_subtitle">We provide specialized medical care with a holistic approach. Our experienced team is dedicated to giving you the best treatment possible.</p>
+                <a href="#appointment" class="btn btn-primary" data-key="hero_button">Make an Appointment</a>
+            </div>
+            <div class="hero-image fade-up">
+                <img src="https://irp.cdn-website.com/e9f55efd/dms3rep/multi/Doctor.gif"  loading="lazy" decoding="async" alt="Doctor team">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (Floating) -->
+    <div class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fas fa-user-md"></i>
+                    <h3 data-key="feature_1_title">Qualified Doctors</h3>
+                    <p data-key="feature_1_desc">Top rated specialists ready to help you.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-hospital-user"></i>
+                    <h3>10,000+</h3>
+                    <p data-key="feature_2_desc">Satisfied Patients</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-microscope"></i>
+                    <h3 data-key="feature_3_title">Modern Lab</h3>
+                    <p data-key="feature_3_desc">Accurate diagnostics with latest tech.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-headset"></i>
+                    <h3 data-key="feature_4_title">24/7 Service</h3>
+                    <p data-key="feature_4_desc">Medical support whenever you need it.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose-us section-bg" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-key="why_title">Why Choose Us</h2>
+                <p data-key="why_subtitle">We are dedicated to providing the best medical service with a personal touch.</p>
+            </div>
+            <div class="why-wrapper">
+                <div class="why-col right">
+                    <div class="why-item fade-up">
+                        <div class="why-text">
+                            <h4 data-key="why_item_1_title">Experience</h4>
+                            <p data-key="why_item_1_desc">Over 15 years of experience in specialized medical fields.</p>
+                        </div>
+                        <div class="why-icon"><i class="fas fa-award"></i></div>
+                    </div>
+                    <div class="why-item fade-up">
+                        <div class="why-text">
+                            <h4 data-key="why_item_2_title">Modern Technology</h4>
+                            <p data-key="why_item_2_desc">Using the latest medical equipment for precise diagnosis.</p>
+                        </div>
+                        <div class="why-icon"><i class="fas fa-microscope"></i></div>
+                    </div>
+                    <div class="why-item fade-up">
+                        <div class="why-text">
+                            <h4 data-key="why_item_3_title">Emergency Support</h4>
+                            <p data-key="why_item_3_desc">Always ready to handle critical situations instantly.</p>
+                        </div>
+                        <div class="why-icon"><i class="fas fa-phone-volume"></i></div>
+                    </div>
+                </div>
+                
+                <div class="why-center-img fade-up">
+                    <img src="https://i.pinimg.com/736x/6d/06/6c/6d066c7d300a3a652635de8c44686fa6.jpg" alt="Doctor Portrait"  loading="lazy" decoding="async">
+                </div>
+
+                <div class="why-col">
+                    <div class="why-item fade-up">
+                        <div class="why-icon"><i class="fas fa-user-nurse"></i></div>
+                        <div class="why-text">
+                            <h4 data-key="why_item_4_title">Professional Staff</h4>
+                            <p data-key="why_item_4_desc">Highly trained nursing staff for your comfort and care.</p>
+                        </div>
+                    </div>
+                    <div class="why-item fade-up">
+                        <div class="why-icon"><i class="fas fa-hospital-user"></i></div>
+                        <div class="why-text">
+                            <h4 data-key="why_item_5_title">Patient Focused</h4>
+                            <p data-key="why_item_5_desc">Treatment plans tailored specifically to your needs.</p>
+                        </div>
+                    </div>
+                    <div class="why-item fade-up">
+                        <div class="why-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <div class="why-text">
+                            <h4 data-key="why_item_6_title">Affordable Care</h4>
+                            <p data-key="why_item_6_desc">High quality medical services at reasonable prices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-smile"></i>
+                    <span class="count" data-target="10000">0</span>
+                    <p data-key="stat_1">Happy Patients</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-hospital"></i>
+                    <span class="count" data-target="2">0</span>
+                    <p data-key="stat_2">Branches</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-user-md"></i>
+                    <span class="count" data-target="40">0</span>
+                    <p data-key="stat_3">Staff</p>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-award"></i>
+                    <span class="count" data-target="15">0</span>
+                    <p data-key="stat_4">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+    <div class="container">
+        <div class="section-header">
+            <h2 data-key="services_title">Our Services</h2>
+            <p data-key="services_subtitle">State-of-the-art diagnostic and therapeutic facilities for your health needs.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-up">
+                <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                <h4 data-key="service_1_title">ECG Services</h4>
+                <p data-key="service_1_desc">Precision heart rhythm monitoring to detect cardiac anomalies and ensure heart health.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon"><i class="fas fa-x-ray"></i></div>
+                <h4 data-key="service_2_title">Digital X-Ray</h4>
+                <p data-key="service_2_desc">High-resolution digital radiography for accurate skeletal and internal diagnosis.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon"><i class="fas fa-vial"></i></div>
+                <h4 data-key="service_3_title">Laboratory</h4>
+                <p data-key="service_3_desc">Fully equipped pathology lab providing accurate testing and timely diagnostic results.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon"><i class="fas fa-pills"></i></div>
+                <h4 data-key="service_4_title">Pharmacy</h4>
+                <p data-key="service_4_desc">In-house pharmacy stocked with genuine medicines and healthcare essentials 24/7.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon"><i class="fas fa-laptop-medical"></i></div>
+                <h4 data-key="service_5_title">Ultrasound</h4>
+                <p data-key="service_5_desc">Advanced sonography services for prenatal care, abdominal scans, and internal diagnostics.</p>
+            </div>
+            <div class="service-card fade-up">
+                <div class="service-icon"><i class="fas fa-procedures"></i></div>
+                <h4 data-key="service_6_title">Operation Theater</h4>
+                <p data-key="service_6_desc">Sterile surgical facilities for maternity cases, tumor removal, and general surgeries.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Doctors -->
+    <section class="section-bg" id="doctors">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-key="doctors_title">Our Specialist Team</h2>
+                <p data-key="doctors_subtitle">Meet the experts behind your health.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card fade-up">
+                    <div class="team-img-wrapper">
+                        <img src="https://i.pinimg.com/736x/a1/1f/28/a11f28b88de938d68508d0d17d744d71.jpg" alt="Doctor" loading="lazy" decoding="async">
+                    </div>
+                    <div class="team-info">
+                        <h4>Dr. Maria Younis</h4>
+                        <span data-key="doctor_1_spec">Medical Specialist</span>
+                    </div>
+                </div>
+                <div class="team-card fade-up">
+                    <div class="team-img-wrapper"> 
+                        <img src="https://i.pinimg.com/1200x/36/5a/19/365a19dd1e9f127ad86213174ba4a4a7.jpg" alt="Doctor" loading="lazy" decoding="async">
+                    </div>
+                    <div class="team-info">
+                        <h4>Dr. Khadija Akbar</h4>
+                        <span data-key="doctor_2_spec">Physiotherapist</span>
+                    </div>
+                </div>
+                <div class="team-card fade-up">
+                    <div class="team-img-wrapper">
+                        <img src="https://i.pinimg.com/736x/78/f7/c3/78f7c35661abb638d2caf3ac3ecdec71.jpg" alt="Doctor" loading="lazy" decoding="async">
+                    </div>
+                    <div class="team-info">
+                        <h4>Dr. Sadia Yousif</h4>
+                        <span data-key="doctor_3_spec">Lady Doctor</span>
+                    </div>
+                </div>
+                <div class="team-card fade-up">
+                    <div class="team-img-wrapper">
+                        <img src="https://images.template.net/408245/Group-of-Doctors-Icon-edit-online.png" alt="Doctor" loading="lazy" decoding="async">
+                    </div>
+                    <div class="team-info">
+                        <h4 data-key="doctor_4_name">Others</h4>
+                        <span data-key="doctor_4_spec">Doctor's Team</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment -->
+    <section class="appointment-section" id="appointment">
+        <div class="container appointment-container">
+            <div class="appointment-form fade-up">
+                <div class="form-header">
+                    <h3 data-key="form_title">Book an Appointment</h3>
+                    <p data-key="form_subtitle">Fill out the form below and we will get back to you shortly.</p>
+                </div>
+                <form action="https://formspree.io/f/xzdagjdk" method="POST">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name" data-key="form_label_name">Patient Name</label>
+                            <input type="text" id="name" name="patient_name" class="form-control" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-key="form_label_phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone_number" class="form-control" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="department" data-key="form_label_dept">Department</label>
+                            <select id="department" name="department" class="form-control" required>
+                                <option value="" data-key="form_select_dept">Select Department</option>
+                                <option value="Medical Consultancy" data-key="form_dept_1">Medical Consultancy</option>
+                                <option value="Operation Theater" data-key="form_dept_2">Operation Theater</option>
+                                <option value="Ultrasound" data-key="form_dept_3">Ultrasound</option>
+                                <option value="ECG" data-key="form_dept_4">ECG</option>
+                                <option value="X-Ray" data-key="form_dept_5">X-Ray</option>
+                                <option value="Laboratory" data-key="form_dept_6">Laboratory</option>
+                                <option value="Pharmacy" data-key="form_dept_7">Pharmacy</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date" data-key="form_label_date">Preferred Date</label>
+                            <input type="date" id="date" name="preferred_date" class="form-control" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="symptoms" data-key="form_label_symptoms">Describe Symptoms</label>
+                            <textarea id="symptoms" name="symptoms" class="form-control" rows="3" placeholder="Briefly describe your problem..." required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <button type="submit" class="submit-btn" data-key="form_button">Confirm Booking</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-key="gallery_title">Our Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-img fade-up">
+                    <img src="https://lh3.googleusercontent.com/luo4hxet9KDqNwzI2TpHlfAjai-wqnTdXielfy36zNhvXYb2XldUb8oiDYgj016e3hVBHotZmbkbYT-F=s265-w265-h265" alt="Medical" loading="lazy" decoding="async">
+                    <div class="overlay"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="gallery-img fade-up">
+                    <img src="https://lh3.googleusercontent.com/1k987MwuO8AGPgF_d3kUfESILhN8-diCjpLHhtN-gQvU46jQuyCaUOJHXbUNugKytNGC4P9hrDswC1DN=s265-w265-h265" alt="Medical" loading="lazy" decoding="async">
+                    <div class="overlay"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="gallery-img fade-up">
+                    <img src="https://lh3.googleusercontent.com/IjnEtWzSwo0yGdECYXbl7K-HG2lBBWk-r_WGFLmUmj4fan8tyPVy7XE0FNy-PakGwzg7c2-e9HZ6sLfw=s265-w265-h265" alt="Medical" loading="lazy" decoding="async">
+                    <div class="overlay"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="gallery-img fade-up">
+                    <img src="https://lh3.googleusercontent.com/Cd4xC3s85UITU-JaLstgDEvxTPgoFjwvY_L4hpa6C9KzgQD4qVAQcKwcRCAc_QlBOlqAbyYyoUA6XiPT=s265-w265-h265" alt="Medical" loading="lazy" decoding="async">
+                    <div class="overlay"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="gallery-img fade-up">
+                    <img src="https://lh3.googleusercontent.com/uajv0lXb4lUomcByZDGY-C86-SHpRHciWYnJ9PCW5mMqsRJMAQpykiiqLVU0xkYaugJxiSUkrPksPnWw=s265-w265-h265" alt="Medical" loading="lazy" decoding="async">
+                    <div class="overlay"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="gallery-img fade-up">
+                    <img src="https://lh3.googleusercontent.com/1tjzumR_ju0_CatNm8E0x3JZCrii_iuMfV-9JWFqv_Wx-grorKGp_UBRJZjdMZyJCUSOBt7ChMexCpbt=s265-w265-h265" alt="Medical" loading="lazy" decoding="async">
+                    <div class="overlay"><i class="fas fa-plus"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">Rizwan Medical Complex<span>.</span></a>
+                    <p data-key="footer_desc">Providing the most trusted medical service for you and your family. We care about your health and well-being.</p>
+                    <div class="social-icons" style="margin-top: 20px;">
+                        <a href="https://www.facebook.com/profile.php?id=61576442564616" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=  info@rizwanmedicalcomplex.online " target="_blank"><i class="fas fa-envelope"></i></a>
+                        <a href="https://wa.me/923015576530" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3 data-key="footer_links_title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-key="footer_link_1">Home</a></li>
+                        <li><a href="#about" data-key="footer_link_2">About Us</a></li>
+                        <li><a href="#services" data-key="footer_link_3">Services</a></li>
+                        <li><a href="#doctors" data-key="footer_link_4">Doctors</a></li>
+                        <li><a href="#appointment" data-key="footer_link_5">Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-key="footer_contact_title">Contact Info</h3>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span data-key="footer_address">Barnala Toll, District Bhimber, Azad Kashmir, Pakistan</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span> info@rizwanmedicalcomplex.online </span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+92 301 5576530</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p data-key="footer_copyright">&copy; 2024 Rizwan Medical Complex. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- TRANSLATION DATA ---
+        const translations = {
+            'en': {
+                'nav_home': 'Home', 'nav_about': 'About', 'nav_services': 'Services', 'nav_doctors': 'Doctors', 'nav_gallery': 'Gallery', 'nav_contact': 'Contact Us',
+                'top_bar_hours': '<i class="far fa-clock"></i> 24 Hours Available',
+                'hero_welcome': 'WELCOME TO RIZWAN MEDICAL COMPLEX',
+                'hero_title_1': 'Your Health is Our', 'hero_title_2': 'Top Priority',
+                'hero_subtitle': 'We provide specialized medical care with a holistic approach. Our experienced team is dedicated to giving you the best treatment possible.',
+                'hero_button': 'Make an Appointment',
+                'feature_1_title': 'Qualified Doctors', 'feature_1_desc': 'Top rated specialists ready to help you.',
+                'feature_2_desc': 'Satisfied Patients',
+                'feature_3_title': 'Modern Lab', 'feature_3_desc': 'Accurate diagnostics with latest tech.',
+                'feature_4_title': '24/7 Service', 'feature_4_desc': 'Medical support whenever you need it.',
+                'why_title': 'Why Choose Us', 'why_subtitle': 'We are dedicated to providing the best medical service with a personal touch.',
+                'why_item_1_title': 'Experience', 'why_item_1_desc': 'Over 15 years of experience in specialized medical fields.',
+                'why_item_2_title': 'Modern Technology', 'why_item_2_desc': 'Using the latest medical equipment for precise diagnosis.',
+                'why_item_3_title': 'Emergency Support', 'why_item_3_desc': 'Always ready to handle critical situations instantly.',
+                'why_item_4_title': 'Professional Staff', 'why_item_4_desc': 'Highly trained nursing staff for your comfort and care.',
+                'why_item_5_title': 'Patient Focused', 'why_item_5_desc': 'Treatment plans tailored specifically to your needs.',
+                'why_item_6_title': 'Affordable Care', 'why_item_6_desc': 'High quality medical services at reasonable prices.',
+                'stat_1': 'Happy Patients', 'stat_2': 'Branches', 'stat_3': 'Staff', 'stat_4': 'Years Experience',
+                'services_title': 'Our Services', 'services_subtitle': 'State-of-the-art diagnostic and therapeutic facilities for your health needs.',
+                'service_1_title': 'ECG Services', 'service_1_desc': 'Precision heart rhythm monitoring to detect cardiac anomalies and ensure heart health.',
+                'service_2_title': 'Digital X-Ray', 'service_2_desc': 'High-resolution digital radiography for accurate skeletal and internal diagnosis.',
+                'service_3_title': 'Laboratory', 'service_3_desc': 'Fully equipped pathology lab providing accurate testing and timely diagnostic results.',
+                'service_4_title': 'Pharmacy', 'service_4_desc': 'In-house pharmacy stocked with genuine medicines and healthcare essentials 24/7.',
+                'service_5_title': 'Ultrasound', 'service_5_desc': 'Advanced sonography services for prenatal care, abdominal scans, and internal diagnostics.',
+                'service_6_title': 'Operation Theater', 'service_6_desc': 'Sterile surgical facilities for maternity cases, tumor removal, and general surgeries.',
+                'doctors_title': 'Our Specialist Team', 'doctors_subtitle': 'Meet the experts behind your health.',
+                'doctor_1_spec': 'Medical Specialist', 'doctor_2_spec': 'Physiotherapist', 'doctor_3_spec': 'Lady Doctor', 'doctor_4_name': 'Others', 'doctor_4_spec': "Doctor's Team",
+                'form_title': 'Book an Appointment', 'form_subtitle': 'Fill out the form below and we will get back to you shortly.',
+                'form_label_name': 'Patient Name', 'form_label_phone': 'Phone Number', 'form_label_dept': 'Department', 'form_label_date': 'Preferred Date', 'form_label_symptoms': 'Describe Symptoms',
+                'form_select_dept': 'Select Department', 'form_dept_1': 'Medical Consultancy', 'form_dept_2': 'Operation Theater', 'form_dept_3': 'Ultrasound', 'form_dept_4': 'ECG', 'form_dept_5': 'X-Ray', 'form_dept_6': 'Laboratory', 'form_dept_7': 'Pharmacy',
+                'form_button': 'Confirm Booking',
+                'gallery_title': 'Our Gallery',
+                'footer_desc': 'Providing the most trusted medical service for you and your family. We care about your health and well-being.',
+                'footer_links_title': 'Quick Links', 'footer_link_1': 'Home', 'footer_link_2': 'About Us', 'footer_link_3': 'Services', 'footer_link_4': 'Doctors', 'footer_link_5': 'Appointment',
+                'footer_contact_title': 'Contact Info', 'footer_address': 'Barnala Toll, District Bhimber, Azad Kashmir, Pakistan',
+                'footer_copyright': '&copy; 2024 Rizwan Medical Complex. All Rights Reserved.'
+            },
+            'ur': {
+                'nav_home': 'گھر', 'nav_about': 'ہمارے بارے میں', 'nav_services': 'خدمات', 'nav_doctors': 'ڈاکٹرز', 'nav_gallery': 'گیلری', 'nav_contact': 'رابطہ کریں',
+                'top_bar_hours': '<i class="far fa-clock"></i> 24 گھنٹے دستیاب',
+                'hero_welcome': 'رضوان میڈیکل کمپلیکس میں خوش آمدید',
+                'hero_title_1': 'آپ کی صحت ہماری', 'hero_title_2': 'اولین ترجیح ہے',
+                'hero_subtitle': 'ہم ایک جامع نقطہ نظر کے ساتھ خصوصی طبی دیکھ بھال فراہم کرتے ہیں۔ ہماری تجربہ کار ٹیم آپ کو بہترین ممکنہ علاج فراہم کرنے کے لیے وقف ہے۔',
+                'hero_button': 'اپوائنٹمنٹ بک کروائیں',
+                'feature_1_title': 'مستند ڈاکٹرز', 'feature_1_desc': 'اعلیٰ درجہ کے ماہرین آپ کی مدد کے لیے تیار ہیں۔',
+                'feature_2_desc': 'مطمئن مریض',
+                'feature_3_title': 'جدید لیب', 'feature_3_desc': 'جدید ٹیکنالوجی کے ساتھ درست تشخیص۔',
+                'feature_4_title': '24/7 سروس', 'feature_4_desc': 'جب بھی آپ کو ضرورت ہو طبی مدد۔',
+                'why_title': 'ہمیں کیوں منتخب کریں', 'why_subtitle': 'ہم ذاتی رابطے کے ساتھ بہترین طبی خدمات فراہم کرنے کے لیے وقف ہیں۔',
+                'why_item_1_title': 'تجربہ', 'why_item_1_desc': 'خصوصی طبی شعبوں میں 15 سال سے زیادہ کا تجربہ۔',
+                'why_item_2_title': 'جدید ٹیکنالوجی', 'why_item_2_desc': 'عین تشخیص کے لیے جدید ترین طبی آلات کا استعمال۔',
+                'why_item_3_title': 'ہنگامی مدد', 'why_item_3_desc': 'نازک حالات سے فوری طور پر نمٹنے کے لیے ہمیشہ تیار۔',
+                'why_item_4_title': 'پیشہ ور عملہ', 'why_item_4_desc': 'آپ کے آرام اور دیکھ بھال کے لیے اعلیٰ تربیت یافتہ نرسنگ عملہ۔',
+                'why_item_5_title': 'مریض پر توجہ', 'why_item_5_desc': 'علاج کے منصوبے خاص طور پر آپ کی ضروریات کے مطابق بنائے گئے ہیں۔',
+                'why_item_6_title': 'سستی دیکھ بھال', 'why_item_6_desc': 'مناسب قیمتوں پر اعلیٰ معیار کی طبی خدمات۔',
+                'stat_1': 'خوش مریض', 'stat_2': 'شاخیں', 'stat_3': 'عملہ', 'stat_4': 'سال کا تجربہ',
+                'services_title': 'ہماری خدمات', 'services_subtitle': 'آپ کی صحت کی ضروریات کے لیے جدید ترین تشخیصی اور علاج کی سہولیات۔',
+                'service_1_title': 'ای سی جی کی خدمات', 'service_1_desc': 'دل کی بے ضابطگیوں کا پتہ لگانے اور دل کی صحت کو یقینی بنانے کے لیے دل کی دھڑکن کی درست نگرانی۔',
+                'service_2_title': 'ڈیجیٹل ایکسرے', 'service_2_desc': 'درست ڈھانچے اور اندرونی تشخیص کے لیے ہائی ریزولوشن ڈیجیٹل ریڈیوگرافی۔',
+                'service_3_title': 'لیبارٹری', 'service_3_desc': 'مکمل طور پر لیس پیتھالوجی لیب جو درست جانچ اور بروقت تشخیصی نتائج فراہم کرتی ہے۔',
+                'service_4_title': 'فارمیسی', 'service_4_desc': 'حقیقی ادویات اور صحت کی دیکھ بھال کی ضروریات 24/7 سے بھری ہوئی اندرونی فارمیسی۔',
+                'service_5_title': 'الٹراساؤنڈ', 'service_5_desc': 'پیدائش سے پہلے کی دیکھ بھال، پیٹ کے اسکین اور اندرونی تشخیص کے لیے جدید سونوگرافی خدمات۔',
+                'service_6_title': 'آپریشن تھیٹر', 'service_6_desc': 'زچگی کے معاملات، ٹیومر کو ہٹانے، اور عام سرجریوں کے لیے جراثیم سے پاک جراحی کی سہولیات۔',
+                'doctors_title': 'ہماری ماہر ٹیم', 'doctors_subtitle': 'اپنی صحت کے پیچھے ماہرین سے ملیں۔',
+                'doctor_1_spec': 'میڈیکل سپیشلسٹ', 'doctor_2_spec': 'فزیوتھیراپسٹ', 'doctor_3_spec': 'لیڈی ڈاکٹر', 'doctor_4_name': 'دیگر', 'doctor_4_spec': "ڈاکٹروں کی ٹیم",
+                'form_title': 'اپوائنٹمنٹ بک کروائیں', 'form_subtitle': 'نیچے دیا گیا فارم پُر کریں اور ہم جلد ہی آپ سے رابطہ کریں گے۔',
+                'form_label_name': 'مریض کا نام', 'form_label_phone': 'فون نمبر', 'form_label_dept': 'شعبہ', 'form_label_date': 'ترجیحی تاریخ', 'form_label_symptoms': 'علامات بیان کریں',
+                'form_select_dept': 'شعبہ منتخب کریں', 'form_dept_1': 'طبی مشاورت', 'form_dept_2': 'آپریشن تھیٹر', 'form_dept_3': 'الٹراساؤنڈ', 'form_dept_4': 'ای سی جی', 'form_dept_5': 'ایکسرے', 'form_dept_6': 'لیبارٹری', 'form_dept_7': 'فارمیسی',
+                'form_button': 'بکنگ کی تصدیق کریں',
+                'gallery_title': 'ہماری گیلری',
+                'footer_desc': 'آپ اور آپ کے خاندان کے لیے سب سے قابل اعتماد طبی خدمات فراہم کرنا۔ ہمیں آپ کی صحت اور تندرستی کا خیال ہے۔',
+                'footer_links_title': 'فوری لنکس', 'footer_link_1': 'گھر', 'footer_link_2': 'ہمارے بارے میں', 'footer_link_3': 'خدمات', 'footer_link_4': 'ڈاکٹرز', 'footer_link_5': 'اپوائنٹمنٹ',
+                'footer_contact_title': 'رابطے کی معلومات', 'footer_address': 'برنالہ ٹول، ضلع بھمبر، آزاد کشمیر، پاکستان',
+                'footer_copyright': '© 2024 رضوان میڈیکل کمپلیکس۔ جملہ حقوق محفوظ ہیں.'
+            }
+        };
+
+        // --- THEME & LANGUAGE SWITCHER LOGIC ---
+        
+        // Language Switcher
+        const langEnBtn = document.getElementById('lang-en');
+        const langUrBtn = document.getElementById('lang-ur');
+        
+        const setLanguage = (lang) => {
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+
+            if (lang === 'ur') {
+                langUrBtn.classList.add('active');
+                langEnBtn.classList.remove('active');
+            } else {
+                langEnBtn.classList.add('active');
+                langUrBtn.classList.remove('active');
+            }
+             // Re-apply placeholders for form fields after translation
+            document.querySelector('#name').placeholder = lang === 'ur' ? 'پورا نام' : 'Full Name';
+            document.querySelector('#phone').placeholder = lang === 'ur' ? 'فون نمبر' : 'Phone Number';
+            document.querySelector('#symptoms').placeholder = lang === 'ur' ? 'مختصراً اپنا مسئلہ بیان کریں...' : 'Briefly describe your problem...';
+        };
+
+        langEnBtn.addEventListener('click', () => setLanguage('en'));
+        langUrBtn.addEventListener('click', () => setLanguage('ur'));
+
+        // Theme Switcher
+        const themeSwitcher = document.getElementById('themeSwitcher');
+        const themeIcon = themeSwitcher.querySelector('i');
+        const body = document.body;
+
+        const setTheme = (theme) => {
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-mode');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        themeSwitcher.addEventListener('click', () => {
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            setTheme(currentTheme === 'light' ? 'dark' : 'light');
+        });
+
+        // Load saved theme and set initial placeholders on page load
+        document.addEventListener('DOMContentLoaded', () => {
+             const savedTheme = localStorage.getItem('theme') || 'light';
+             setTheme(savedTheme);
+             setLanguage('en'); // Set default language to English on load
+        });
+
+        // --- ORIGINAL WEBSITE JAVASCRIPT ---
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        const menuToggle = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        const stats = document.querySelectorAll('.count');
+        let hasAnimated = false;
+
+        const animateStats = () => {
+            stats.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const increment = target / 100;
+                
+                const updateCount = () => {
+                    const count = +counter.innerText;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + increment);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && !hasAnimated) {
+                animateStats();
+                hasAnimated = true;
+            }
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(document.querySelector('.stats-section'));
+    </script>
+</body>
+</html>
